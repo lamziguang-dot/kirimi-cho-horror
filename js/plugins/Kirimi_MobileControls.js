@@ -25,8 +25,45 @@
     window.addEventListener('pointerdown', unlockAudio, { passive: true, once: false });
   }
 
-  // 2. Virtual Joystick & Action Buttons (DOM overlay for buttery-smooth multi-touch on mobile!)
+  // 2. Fullscreen Button (always accessible on touch devices, even on Title Screen!)
   if (!isTouchDevice) return;
+
+  var fsBtn = document.createElement('button');
+  fsBtn.id = 'kirimi-fs-btn';
+  fsBtn.textContent = '⛶ 全螢幕';
+  fsBtn.style.cssText = 'position:fixed;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:10000;padding:6px 12px;border-radius:8px;background:rgba(16,20,30,0.72);color:#e8dfc8;border:1px solid rgba(220,200,170,0.45);font-size:13px;font-family:"Microsoft JhengHei",sans-serif;pointer-events:auto;touch-action:manipulation;';
+  function showIosTip() {
+    var tip = document.getElementById('kirimi-ios-tip');
+    if (tip) tip.remove();
+    tip = document.createElement('div');
+    tip.id = 'kirimi-ios-tip';
+    tip.textContent = 'iPhone Safari 不開放網頁 API 全螢幕，請點底部「分享 ⬆ → 加入主畫面」開啟即為真全螢幕！';
+    tip.style.cssText = 'position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:10001;max-width:86vw;padding:10px 14px;border-radius:10px;background:rgba(12,16,24,0.92);color:#f4e8d0;border:1px solid #a8423f;font-size:13px;line-height:1.5;text-align:center;';
+    document.body.appendChild(tip);
+    setTimeout(function() { if (tip && tip.parentNode) tip.parentNode.removeChild(tip); }, 4500);
+  }
+  fsBtn.addEventListener('click', function(e) {
+    e.preventDefault(); e.stopPropagation();
+    unlockAudio();
+    var el = document.documentElement;
+    var isFs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (isFs) {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else if (el.requestFullscreen) {
+      el.requestFullscreen().catch(showIosTip);
+    } else if (el.webkitRequestFullscreen) {
+      el.webkitRequestFullscreen();
+    } else {
+      showIosTip();
+    }
+  });
+  document.addEventListener('fullscreenchange', function() {
+    fsBtn.textContent = (document.fullscreenElement || document.webkitFullscreenElement) ? '✕ 退出全螢幕' : '⛶ 全螢幕';
+  });
+  document.body.appendChild(fsBtn);
+
+  // 3. Virtual Joystick & Action Buttons (DOM overlay for buttery-smooth multi-touch on mobile!)
 
   var wrap = document.createElement('div');
   wrap.id = 'kirimi-mobile-pad';
