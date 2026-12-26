@@ -1,0 +1,7 @@
+[
+null,
+{"id":1,"battlerName":"Actor1_1","characterIndex":0,"characterName":"Kirimi_Chars","classId":1,"equips":[0,0,0,0,0],"faceIndex":0,"faceName":"Kirimi_Faces","traits":[],"initialLevel":1,"maxLevel":99,"name":"淺野 悠真","nickname":"推理社社員","note":"","profile":"霧見高中二年級。為尋找十年前父母失蹤的真相轉學至此。"},
+{"id":2,"battlerName":"Actor1_8","characterIndex":1,"characterName":"Kirimi_Chars","classId":2,"equips":[0,0,0,0,0],"faceIndex":1,"faceName":"Kirimi_Faces","traits":[],"initialLevel":1,"maxLevel":99,"name":"霧島 栞","nickname":"靈異社社長","note":"","profile":"霧島舊書店的女兒。技能【靈視】可在深夜看見隱藏血字。"},
+{"id":3,"battlerName":"Actor2_7","characterIndex":2,"characterName":"Kirimi_Chars","classId":3,"equips":[0,0,0,0,0],"faceIndex":2,"faceName":"Kirimi_Faces","traits":[],"initialLevel":1,"maxLevel":99,"name":"黑澤 健太","nickname":"攝影社萬事通","note":"","profile":"技能【閃光燈驅散】可暫時定身怨靈並撬開上鎖木門與保險箱。"},
+{"id":4,"battlerName":"Actor3_8","characterIndex":3,"characterName":"Kirimi_Chars","classId":4,"equips":[0,0,0,0,0],"faceIndex":3,"faceName":"Kirimi_Faces","traits":[],"initialLevel":1,"maxLevel":99,"name":"白石 玲奈","nickname":"見習巫女","note":"","profile":"霧見神社見習巫女。技能【御守結界】恢復全隊 SAN 值並解開封印。"}
+]
